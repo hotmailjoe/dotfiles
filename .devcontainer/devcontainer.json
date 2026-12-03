@@ -1,0 +1,10 @@
+{
+  "name": "Portable engineering environment",
+  "build": {
+    "dockerfile": "../Dockerfile",
+    "context": ".."
+  },
+  "remoteUser": "developer",
+  "workspaceFolder": "/workspace",
+  "shutdownAction": "stopContainer"
+}

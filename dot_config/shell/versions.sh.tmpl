@@ -1,0 +1,29 @@
+# Shared Unix-shell initialization. Install each manager independently per OS.
+
+if command -v nvm >/dev/null 2>&1; then
+  # nvm is usually a shell function loaded from this file.
+  :
+elif [ -s "${NVM_DIR:-$HOME/.nvm}/nvm.sh" ]; then
+  . "${NVM_DIR:-$HOME/.nvm}/nvm.sh"
+fi
+
+if command -v pyenv >/dev/null 2>&1; then
+  if [ -n "${ZSH_VERSION:-}" ]; then
+    eval "$(pyenv init - zsh)"
+  else
+    eval "$(pyenv init - bash)"
+  fi
+fi
+
+asdf_script="${ASDF_DIR:-$HOME/.asdf}/asdf.sh"
+if [ -r "$asdf_script" ]; then
+  . "$asdf_script"
+fi
+asdf_shims="${ASDF_DATA_DIR:-$HOME/.asdf}/shims"
+if [ -d "$asdf_shims" ]; then
+  case ":$PATH:" in
+    *":$asdf_shims:"*) ;;
+    *) PATH="$asdf_shims:$PATH" ;;
+  esac
+  export PATH
+fi
