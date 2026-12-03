@@ -16,10 +16,10 @@ The Ubuntu `Dockerfile` is the default Dev Container. `Containerfile.fedora` is 
 Install [chezmoi](https://www.chezmoi.io/install/) on each machine, then:
 
 ```sh
-chezmoi init --apply YOUR_GITHUB_ACCOUNT/dotfiles
+chezmoi init --apply hotmailjoe/dotfiles
 ```
 
-Replace the account and repository with yours. Inspect the changes first with `chezmoi diff`; apply only after review. Keep private values out of this repository. For secrets, use a password manager or a supported chezmoi secret manager (for example 1Password, Bitwarden, or age-encrypted files with keys stored off-repository).
+Inspect the changes first with `chezmoi diff`; apply only after review. Keep private values out of this repository. For secrets, use a password manager or a supported chezmoi secret manager (for example 1Password, Bitwarden, or age-encrypted files with keys stored off-repository).
 
 ## Platform notes
 
