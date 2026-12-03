@@ -1,10 +1,8 @@
 FROM fedora:latest
 
-RUN dnf -y install bash ca-certificates git openssh-clients sudo \
+RUN dnf -y install bash ca-certificates git openssh-clients \
     && dnf clean all \
-    && useradd --create-home --shell /bin/bash --uid 1000 developer \
-    && printf 'developer ALL=(ALL) NOPASSWD:ALL\n' > /etc/sudoers.d/developer \
-    && chmod 0440 /etc/sudoers.d/developer
+    && useradd --create-home --shell /bin/bash --uid 1000 developer
 
 USER developer
 WORKDIR /workspace
